@@ -2,6 +2,8 @@ import zipfile
 
 import xml.etree.ElementTree as ET
 
+import csv
+
 FILE="data/raw/FULINS_E_20261219_01of02.zip"
 NS="{urn:iso:std:iso:20022:tech:xsd:auth.017.001.02}"
 
@@ -9,7 +11,9 @@ with zipfile.ZipFile(FILE) as archive:
 
     name_xml=archive.namelist()[0]
 
-    with archive.open(name_xml) as f:
+    with archive.open(name_xml) as f, open("data/clean/instruments.csv","w",newline="",encoding="utf-8") as out:
+        writer=csv.writer(out)
+        writer.writerow(["isin", "full_name", "currency", "cfi", "mic", "first_day", "last_day"])
         count=0
         for event, balise in ET.iterparse(f):
 
@@ -34,7 +38,7 @@ with zipfile.ZipFile(FILE) as archive:
                 first_day=second_bloc.findtext(NS+"FrstTradDt") # first_day_trade
 
                 last_day=second_bloc.findtext(NS+"TermntnDt")
-
+                writer.writerow([isin,fullnm,currency,cfi,mic,first_day,last_day])
                 count+=1
                 balise.clear()
         print(count)
