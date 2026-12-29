@@ -11,4 +11,4 @@ WITH first_apparition AS (
 SELECT year, COUNT(isin) as nb_instruments
 FROM first_apparition 
 GROUP BY year
-ORDER BY year
+ORDER BY year DESC
