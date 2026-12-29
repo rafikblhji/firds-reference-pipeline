@@ -1,13 +1,10 @@
 import zipfile 
-
 import xml.etree.ElementTree as ET
-
 import csv
+from pathlib import Path
 
-FILES = [
-    "data/raw/FULINS_E_20261219_01of02.zip",
-    "data/raw/FULINS_E_20261219_02of02.zip",
-]
+
+FILES=sorted(Path("data/raw").glob("FULINS_E_20261219_*.zip"))
 NS="{urn:iso:std:iso:20022:tech:xsd:auth.017.001.02}"
 
 
