@@ -2,7 +2,7 @@ WITH first_apparition AS (
 
     SELECT isin, MIN(YEAR(first_day)) AS year
 
-    FROM 'data/clean/instruments.csv'
+    FROM 'data/clean/instruments.parquet'
     GROUP BY isin
     
 
