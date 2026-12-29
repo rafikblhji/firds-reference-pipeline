@@ -38,8 +38,11 @@ with zipfile.ZipFile(FILE) as archive:
                 first_day=second_bloc.findtext(NS+"FrstTradDt") # first_day_trade
 
                 last_day=second_bloc.findtext(NS+"TermntnDt")
+
                 writer.writerow([isin,fullnm,currency,cfi,mic,first_day,last_day])
+
                 count+=1
+                
                 balise.clear()
         print(count)
 
