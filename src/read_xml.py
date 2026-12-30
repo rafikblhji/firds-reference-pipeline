@@ -2,13 +2,17 @@ import zipfile
 import xml.etree.ElementTree as ET
 import csv
 from pathlib import Path
+import sys
 
-
-FILES=sorted(Path("data/raw").glob("FULINS_E_20261219_*.zip"))
+DATE= sys.argv[1].replace("-","")
+FILES=sorted(Path("data/raw").glob(f"FULINS_E_{DATE}_*.zip"))
 NS="{urn:iso:std:iso:20022:tech:xsd:auth.017.001.02}"
 
 
-
+if not FILES:
+    print(" No files to read")
+    sys.exit(1)
+    
 with open("data/clean/instruments.csv","w",newline="",encoding="utf-8") as out :
 
     writer=csv.writer(out)
