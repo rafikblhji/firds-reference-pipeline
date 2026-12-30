@@ -13,6 +13,7 @@ params = {
     "wt": "json",
 }
 ROOT= Path("data/raw")
+ROOT.mkdir(parents=True,exist_ok=True)
 
 try: 
     response=requests.get(URL,params=params,timeout=30)
@@ -23,12 +24,13 @@ except requests.RequestException as e :
 
 data=response.json()
 
+found=0
 for element in data["response"]["docs"]:
 
     file_name=element["file_name"]
 
     if file_name.startswith("FULINS_E"):
-
+        found+=1
         path=ROOT / file_name
 
         if path.exists():
@@ -49,6 +51,8 @@ for element in data["response"]["docs"]:
                 sys.exit(1)
 
                
-            
+if not found : 
+    print("NO FILES FOUND FOR THIS DATE ")
+    sys.exit(1)
             
 

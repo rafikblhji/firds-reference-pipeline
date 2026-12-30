@@ -4,15 +4,17 @@ import csv
 from pathlib import Path
 import sys
 
+ROOT=Path("data/raw")
 DATE= sys.argv[1].replace("-","")
-FILES=sorted(Path("data/raw").glob(f"FULINS_E_{DATE}_*.zip"))
+FILES=sorted(ROOT.glob(f"FULINS_E_{DATE}_*.zip"))
 NS="{urn:iso:std:iso:20022:tech:xsd:auth.017.001.02}"
 
 
 if not FILES:
     print(" No files to read")
     sys.exit(1)
-    
+
+Path("data/clean").mkdir(parents=True,exist_ok=True)
 with open("data/clean/instruments.csv","w",newline="",encoding="utf-8") as out :
 
     writer=csv.writer(out)
